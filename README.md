@@ -80,7 +80,7 @@ Some skills cross-reference each other by name, and several mention Hermes-speci
 | [`architecture-diagram`](03-reports-data-visuals/architecture-diagram/SKILL.md) | Dark-themed SVG architecture/cloud/infra diagrams as HTML | Cocoon AI via NousResearch/hermes-agent |
 | [`data-craft`](03-reports-data-visuals/data-craft/SKILL.md) | Use when building a web-first data briefing, tearsheet or dashboard HTML | data-craft contributors |
 | [`editorial-report-design`](03-reports-data-visuals/editorial-report-design/SKILL.md) | Use when an HTML/PDF report must look well designed | Original |
-| [`lieflat-charts`](03-reports-data-visuals/lieflat-charts/SKILL.md) | 一套模板驱动的数据可视化与报告生成 skill，既能严格从 Lupi、Basics、Glance、Maps 与 Interactive gallery 的真实实现生成 HTML 图表，也能从 12 套中英文整页报告模板生成可发布的 HTML 报告；以 Mono 为保底，能按数据语… | [larashero3-dotcom/lieflat-charts](https://github.com/larashero3-dotcom/lieflat-charts) |
+| [`lieflat-charts`](03-reports-data-visuals/lieflat-charts/SKILL.md) | Template-driven charts and reports: builds HTML charts from the Lupi, Basics, Glance, Maps and Interactive galleries, plus publishable HTML reports from 12 full-page templates (English/Chinese); Mono theme as fallback | [larashero3-dotcom/lieflat-charts](https://github.com/larashero3-dotcom/lieflat-charts) |
 | [`pdf-report-generation`](03-reports-data-visuals/pdf-report-generation/SKILL.md) | Build print-quality PDF reports via HTML + headless Chrome | Original |
 
 ## Visual styles and design systems (26)

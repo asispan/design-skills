@@ -14,6 +14,7 @@
 //
 // --chrome defaults to the machine's installed Google Chrome, because playwright-core ships
 // no browsers. Pass --chrome bundled to use a downloaded Playwright Chromium instead.
+import { randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, realpathSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, extname, relative, resolve, sep } from 'node:path';
@@ -67,6 +68,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.gif': 'image/gif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf',
   '.otf': 'font/otf', '.wasm': 'application/wasm' };
+const token = randomUUID(); // per-run cookie, so other users on this machine can't read the served folder
 let url = page, server;
 if (!/^https?:/.test(page)) {
   const file = realpathSync(resolve(page));
@@ -77,6 +79,7 @@ if (!/^https?:/.test(page)) {
   }
   server = createServer((req, res) => {
     try {
+      if (req.headers.cookie !== `render=${token}`) throw new Error('no token');
       const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       const target = realpathSync(resolve(root, '.' + path)); // follows symlinks before the check
       if (!target.startsWith(root + sep)) throw new Error('outside root');
@@ -102,6 +105,7 @@ const ctx = await browser.newContext({
   viewport: { width: opt.w, height: opt.h },
   deviceScaleFactor: opt.scale,
 });
+if (server) await ctx.addCookies([{ name: 'render', value: token, url, httpOnly: true, sameSite: 'Strict' }]);
 const p = await ctx.newPage();
 await p.goto(url, { waitUntil: 'load' });
 await p.waitForFunction('window.__ready === true', null, { timeout: 20000 });

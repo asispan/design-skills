@@ -87,6 +87,12 @@ Self-review against `references/craft-principles.md` checklist, then:
 npx -y @google/design.md lint DESIGN.md   # re-lint after build drift
 ```
 
+Then run the measurable pass in `references/layout-math.md`: ten rules with a
+number each (sidebar columns, chart smoothing, nested radii, maps under
+sheets, card prices, overnight axes, segmented rings, portrait crops, QR
+quiet zone, 360 pivots). Read it **before building** any of those, and
+measure the rendered page. Tested helpers: `scripts/layout-math.mjs`.
+
 Check the two-warning cleanup loop (contrast fix → orphan fix, see
 `design-md` skill). For live pages, load `web-ux-auditing` skill. State in
 the summary which craft rules you bent and why — studios break rules

@@ -58,7 +58,7 @@ Some skills cross-reference each other by name, and several mention Hermes-speci
 | [`stageshow`](01-process-taste-review/stageshow/SKILL.md) | Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor | Benji Taylor (Stageshow) |
 | [`stitched-full-page-capture`](01-process-taste-review/stitched-full-page-capture/SKILL.md) | Capture or repair reliable full-page screenshots for lazy-loaded, scroll-animated, Framer, WebGL/canvas, or reveal-heavy web pages | [MengTo/Skills](https://github.com/MengTo/Skills) |
 | [`tailwindcss`](01-process-taste-review/tailwindcss/SKILL.md) | Use when designing/implementing UI with Tailwind CSS (layout, typography, responsive, theming, component patterns) | [MengTo/Skills](https://github.com/MengTo/Skills) |
-| [`ux-design-skill`](01-process-taste-review/ux-design-skill/SKILL.md) | Studio-grade UX/UI design process with Koto-level craft | Original |
+| [`ux-design-skill`](01-process-taste-review/ux-design-skill/SKILL.md) | Studio-grade UX/UI design process with Koto-level craft, plus ten measurable [layout rules](01-process-taste-review/ux-design-skill/references/layout-math.md) with tested helpers | Original |
 | [`video-to-superprompt`](01-process-taste-review/video-to-superprompt/SKILL.md) | Turn a reference video into a super detailed recreation or inspiration prompt | [MengTo/Skills](https://github.com/MengTo/Skills) |
 
 ## Page types (7)

@@ -238,6 +238,7 @@ This one constraint eliminates more generic-looking UI than any aesthetic rule b
    - Assert no horizontal overflow: `document.documentElement.scrollWidth === innerWidth`.
    - Exercise interactive controls for real (click every filter chip, assert visible section and card counts) instead of reading the JS.
    - Check every outbound `href` returns 200. Preconnect origins legitimately 404 and bot-blocking hosts 403 to curl but load in a browser; name those exceptions rather than calling the link broken.
+   - If the page has a sidebar, smoothed chart, nested radii, map under a sheet, card row with prices, overnight timeline, segmented ring, portrait row, QR code or 360 spin, apply and measure the matching rule in the `ux-design-skill` skill's `references/layout-math.md`.
    - Run the slop self-audit (see "Slop Diagnostic") and repair only what it flags.
 
 8. **Report briefly**

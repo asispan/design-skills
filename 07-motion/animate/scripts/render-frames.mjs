@@ -105,7 +105,7 @@ const ctx = await browser.newContext({
   viewport: { width: opt.w, height: opt.h },
   deviceScaleFactor: opt.scale,
 });
-if (server) await ctx.addCookies([{ name: 'render', value: token, url, httpOnly: true, sameSite: 'Strict' }]);
+if (server) await ctx.addCookies([{ name: 'render', value: token, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Strict' }]);
 const p = await ctx.newPage();
 await p.goto(url, { waitUntil: 'load' });
 await p.waitForFunction('window.__ready === true', null, { timeout: 20000 });

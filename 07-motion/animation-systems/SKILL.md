@@ -153,6 +153,9 @@ Ask the user:
 
 ## Implementation guidance (library-agnostic)
 
+### For motion that ships as a file
+A video, GIF or canvas scene is a different discipline with different rules (frame determinism, render budgets, licences): Remotion, Motion Canvas, Manim, anime.js v5, Lottie. See `../animate/references/render-toolchain.md` before picking a library — the 300ms UI budgets below do not apply there.
+
 ### For simple sites
 - CSS transitions for small hovers/toggles.
 - Use a single motion library (GSAP or Framer Motion) for complex sequences.

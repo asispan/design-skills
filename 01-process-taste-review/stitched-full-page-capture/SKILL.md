@@ -70,6 +70,8 @@ for f in articles/YYYY-MM-DD-ui-inspiration-capture/videos/*.mp4; do ffprobe -v 
 
 ## Notes
 
+- A heading sitting over an apparently empty body is a reveal that never fired, not a missing section. Grep the HTML for that heading and its body copy first; if the markup is there, `scrollIntoView` the section, wait, and re-capture, or read `getComputedStyle(el).opacity` (count elements whose visible class is only added on intersect). A one-shot `fullPage` capture measures the page at scroll 0, so every section below the first viewport is legitimately blank.
+- Screenshot paths must be absolute — relative paths are rejected (`assertAbsoluteFilePath`). Point them at a scratch directory under the home folder.
 - The scroll video is evidence that the page can render during real scrolling, but it is not a substitute for full-page still evidence.
 - Native `fullPage` screenshots can still be saved as comparison candidates, but do not use them as source of truth unless they visually match the stitched capture.
 - For daily UI articles, update the manifest and commit only the repaired article assets and metadata.

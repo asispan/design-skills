@@ -57,6 +57,19 @@ the cover from the executive summary, and maps ✅/⚠ confidence marks to style
 Only force page breaks before major sections — breaking before every `##` left short
 sections alone on near-empty pages. Nested bullets need 4-space indents for python-markdown
 (the template rewrites 2-space ones); otherwise they silently flatten to top level.
+A list directly under a paragraph line (e.g. `**Method and caveats**` then `- item`) also
+flattens into one run-on paragraph — insert a blank line before any list that follows a
+non-list line: `re.sub(r"(?m)^((?!\s*(?:[-*]|\d+\.)\s)(?!\s*\|)\S.*)\n(\s*(?:- |\d+\. ))", r"\1\n\n\2", md)`.
+
+**Consolidating several .md reports into one PDF:** each file becomes a `Part A/B…` section
+(`break-before: page`) with its own `# ` title as h1; build one shared cover with 3 KPI
+figures, a 4-5 bullet "read this first" box synthesising across the parts, and a two-column
+contents list of every part's `##` headings. Keep `build.py` in a `print/` folder beside the
+sources so a source edit is a re-run.
+
+**Chapter-based field guides:** Preserve the supplied topic order, one chapter per item. Default to four pages per case for in-depth guides: history, mechanism, evidence and limits, then a worked example with explicit hypothetical inputs, checked arithmetic and a decision rule. Omit comparison tables and worksheets unless requested. Keep the cover, contents and source notes outside the chapter budget. For fixed-length production and preflight, follow `references/chaptered-print.md`.
+
+**Keep citations useful on paper and screen.** Retain clickable URLs and print the publisher, descriptive title and domain beside the link or in numbered source notes. For chapter-local numbering, identify each source by both chapter and number so repeated `[1]` links cannot resolve to another chapter.
 
 ### 2. Render
 
@@ -111,7 +124,37 @@ in the same call that follows the last `vision_analyze`.
 
 ### 4. Deliver
 Include `MEDIA:/absolute/path/to/Output.pdf` in the reply so it arrives as a download.
-Follow with a short contents table so the user knows what is inside without opening it.
+For a print-ready guide, give the verified page count, duplex sheet count and flip edge rather than repeating its contents in chat. Preparing a printable PDF is not a request to send it to a printer.
+
+**Evidence pack (a report plus the documents behind it, for a CA, lawyer or insurer):**
+1. Drive everything from one list of `(number, title, source)`. Generate the numbered folders, the
+   copied files and the PDF's document index from it, so numbering cannot drift.
+2. Cite documents in the text as `[1.02]`. Assert that every cited number exists in the index and
+   every indexed file exists on disk.
+3. Convert emails to PDF with From, To, Date, Subject and attachment names kept. Extract only the
+   relevant page of a long bank statement.
+4. Put the report first in the folder, zip it, run `testzip()` and check the file count.
+5. Tell the user what was left out, which identity numbers the zip contains, and to share it by
+   restricted link. Name any older drafts that must not be sent.
+
+### 5. Physical print (when the user says "print it")
+The ask itself is the go-ahead — send it, don't re-confirm.
+
+```bash
+lpstat -p -d                                   # printers + system default
+lpoptions -p <PRINTER> -l | grep -iE "duplex|PageSize|InputSlot"   # real option names
+lp -d <PRINTER> -o media=A4 -o sides=two-sided-long-edge -t "<title>" /abs/Output.pdf
+sleep 8; lpstat -o <PRINTER>; lpstat -p <PRINTER>   # confirm job is printing ("Starting page N")
+```
+
+- On a **mono laser printer**, design for black ink on
+  white — no full-bleed paper colour (FT salmon etc. wastes toner and prints grey), no
+  colour-only distinctions; hierarchy from rules, weight and greys.
+- Default to duplex long-edge for multi-page docs and report sheet count (pages ÷ 2) plus
+  the job id/state from `lpstat`, not just "sent".
+- Before printing, kill orphan last pages (< ~10 lines on a page per the `pdftotext`
+  line-count check): nudge body size 0.2pt or page margins 1mm and re-render — it saves a
+  sheet and is invisible to the reader.
 
 ## Print CSS foundations
 

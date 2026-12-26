@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Motion 15 — controls.time (applies on Motion's next frame tick) vs pure transform() (synchronous).
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs motion.html --out frames --fps 30 --dur 1.2 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4}#s{position:relative;width:600px;height:400px}.b{position:absolute;left:40px;top:170px;width:60px;height:60px;background:#E2336B;border-radius:12px}</style><div id=s><div class=b id=b></div><div class=b id=b2 style="top:280px;background:#0E8C8C"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script><script>
+const { animate, transform, cubicBezier } = Motion;
+// A: controls.time seek (JS-driven via onUpdate on a plain value -> deterministic)
+const c = animate(0, 1, { duration: 1, ease: [0.23,1,0.32,1], autoplay: false, onUpdate: v => { b.style.transform = `translateX(${400*v}px) rotate(${90*v}deg)`; } });
+// B: pure mapping, no clock at all
+const ease = cubicBezier(0.23,1,0.32,1);
+const mapX = transform([0, 1], [0, 400], { ease });
+window.__frame = t => { c.time = t; b2.style.transform = `translateX(${mapX(Math.min(t,1))}px)`; };
+window.__probe = () => 'A=' + b.style.transform + ' | B=' + b2.style.transform + ' | keys=' + typeof c.time;
+window.__ready = true;
+</script>

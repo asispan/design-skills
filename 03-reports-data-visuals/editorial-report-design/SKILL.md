@@ -124,9 +124,7 @@ substitute a lookalike: the palette names the faces and the deliverable is judge
 - **`h3 { break-after: avoid }`** (plus the legacy `page-break-after`). Without it a heading at
   the foot of a page strands with its figure on the next — and the per-page line-count orphan
   check will not catch it, because the page is otherwise full.
-- **TOC page numbers need a two-pass render**: render once, read the page each heading actually
-  lands on, re-render with those numbers. Match headings **from page 2 onward** — the cover's
-  contents list contains every section title, so a naive scan matches page 1 for all of them.
+- **TOC page numbers need a two-pass render**: match unique opening headings only after the last front-matter page, not from a fixed page number. A separate contents page repeats section titles and can make every chapter appear to start there. Re-render with measured starts and verify they still match.
 
 ## Anti-tells checklist (run before delivering)
 
@@ -144,8 +142,7 @@ substitute a lookalike: the palette names the faces and the deliverable is judge
 
 - `read_file` output is line-numbered (`12|code`). Never write it back to disk via
   `execute_code` without stripping the prefix — it silently corrupts the build script.
-- Hermes' venv (`~/.hermes/hermes-agent/venv/bin/python3`) has PIL for contact sheets;
-  system `python3` does not.
+- Probe the rendering interpreter with `from PIL import Image` before choosing a contact-sheet backend. For a PyMuPDF pipeline, compose page pixmaps directly using the recipe in `pdf-report-generation/references/chaptered-print.md`.
 - **Long HTML written by hand: write it in part files and `cat` them together.** A single
   multi-KB `write_file` truncates; `cat p1.html p2.html p3.html > index.html` keeps each write
   small and still gives one renderable file. Split at section boundaries.

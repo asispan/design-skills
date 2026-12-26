@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- Konva 10 — Konva.Tween.seek(seconds) + layer.draw(); stage.toDataURL() for stills.
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs konva.html --out frames --fps 30 --dur 1.2 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4}</style><div id=c></div>
+<script src="https://cdn.jsdelivr.net/npm/konva@10.14.0/konva.min.js"></script><script>
+const stage = new Konva.Stage({ container: 'c', width: 600, height: 400 });
+const layer = new Konva.Layer(); stage.add(layer);
+const rect = new Konva.Rect({ x: 70, y: 200, width: 60, height: 60, offsetX: 30, offsetY: 30, cornerRadius: 12, fill: '#121826', draggable: true });
+layer.add(rect);
+const tw = new Konva.Tween({ node: rect, duration: 1, x: 470, rotation: 90, easing: Konva.Easings.StrongEaseOut });
+window.__frame = t => { tw.seek(Math.min(t, 1)); layer.draw(); };
+window.__probe = () => rect.x().toFixed(2) + ' png=' + stage.toDataURL({ pixelRatio: 1 }).length;
+window.__frame(0); window.__ready = true;
+</script>

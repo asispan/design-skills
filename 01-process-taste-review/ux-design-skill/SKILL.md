@@ -26,6 +26,10 @@ critique requests ("does this look good?").
 
 ### 1 — Strategy (the Koto move: words before pixels)
 
+For a website or landing page, read `references/page-anatomy-gates.md` now:
+list the real material, name the visitor's job, and take the section order from
+that job. For any redesign, its section 7 comes before the first edit.
+
 Before any visual choice, write a 5-line brief. If the user's ask is vague,
 draft it yourself and show it — don't interrogate them:
 
@@ -78,6 +82,9 @@ with ≥1.8x jump between body and display.
 Read `references/deslop-ui.md` first: less text, fewer borders, better layout.
 Its collision table says which rule wins when it disagrees with a recipe.
 
+On web pages, build and review the hero alone before anything below it
+(`page-anatomy-gates.md`, section 6).
+
 Apply the exported tokens. The shell stays quiet; content carries
 personality (verified pattern across the whole corpus). Real copy, never
 lorem ipsum — placeholder text hides rhythm problems. Design dark/light both
@@ -98,6 +105,10 @@ number each (sidebar columns, chart smoothing, nested radii, maps under
 sheets, card prices, overnight axes, segmented rings, portrait crops, QR
 quiet zone, 360 pivots). Read it **before building** any of those, and
 measure the rendered page. Tested helpers: `scripts/layout-math.mjs`.
+
+For web pages, also clear the hard floor and measure the numbers in
+`references/page-anatomy-gates.md`, then get its cold review from a subagent
+that didn't build the page.
 
 Check the two-warning cleanup loop (contrast fix → orphan fix, see
 `design-md` skill). For live pages, load `web-ux-auditing` skill. State in

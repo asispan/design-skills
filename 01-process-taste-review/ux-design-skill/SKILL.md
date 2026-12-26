@@ -49,7 +49,8 @@ python3 dbank.py fonts <family>            # who uses what
 
 Pick a named recipe from `references/direction-recipes.md` or blend two.
 Present 2–3 directions max, each in 3 lines (name, loud move, reference
-domains). Let the user pick unless they've delegated taste.
+domains). Make them differ in structure, not just styling. Let the user pick
+unless they've delegated taste.
 
 Each direction carries a **font pair**, not a font: choose an archetype and pair from
 `~/.hermes/skills/creative/claude-design/references/font-pairing.md` (fontpair.co bank —
@@ -74,6 +75,9 @@ with ≥1.8x jump between body and display.
 
 ### 4 — Build
 
+Read `references/deslop-ui.md` first: less text, fewer borders, better layout.
+Its collision table says which rule wins when it disagrees with a recipe.
+
 Apply the exported tokens. The shell stays quiet; content carries
 personality (verified pattern across the whole corpus). Real copy, never
 lorem ipsum — placeholder text hides rhythm problems. Design dark/light both
@@ -86,6 +90,8 @@ Self-review against `references/craft-principles.md` checklist, then:
 ```bash
 npx -y @google/design.md lint DESIGN.md   # re-lint after build drift
 ```
+
+Run the quick pass at the end of `references/deslop-ui.md`, then delete more.
 
 Then run the measurable pass in `references/layout-math.md`: ten rules with a
 number each (sidebar columns, chart smoothing, nested radii, maps under

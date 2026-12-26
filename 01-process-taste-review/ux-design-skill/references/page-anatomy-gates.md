@@ -1,6 +1,6 @@
 # Page anatomy and gates: build from the visitor's job, then prove it
 
-Source: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) v2.0.0 by Together AI, MIT licence. Selected, reworded and regrouped. "When rules collide" and the linter notes are ours. Rules already in `deslop-ui.md` are not repeated here.
+Source: [Nutlope/hallmark](https://github.com/Nutlope/hallmark) v2.0.0 by Together AI, MIT licence ([notice](hallmark-LICENSE.txt)). Selected, reworded and regrouped. "When rules collide" and the linter notes are ours. Rules already in `deslop-ui.md` are not repeated here.
 
 For **websites and landing pages**. On product screens use only: Material, Hard floor, Redesign and Cold review. Same order of authority as `deslop-ui.md`: the user, the project's design rules, the chosen direction, then this file.
 

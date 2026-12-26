@@ -12,7 +12,7 @@ Read before building a screen, and again when critiquing one. On an existing scr
 - Use the customer's words, and one term per concept on every surface. No codebase names or jargon unless the product is about that jargon.
 - Useful but secondary explanation goes in a tooltip.
 - State each fact once per page.
-- One label per input. A second line appears only for an error.
+- One label per input. Add a second line only for an error, or for a requirement the user must know before submitting (password rules, date format). Keep those visible, not in a tooltip.
 - Plain, literal copy. No slogans, cute headings or "X, not Y" lines.
 - Buttons name the action: "Create invoice", never "Submit".
 - No eyebrow labels, "01 / 02" numbering or all caps.
@@ -85,7 +85,7 @@ Count each on the rendered page, then report before and after:
 
 1. Filled primary buttons per view: 1
 2. Borders inside borders: 0
-3. Inputs with a non-error sublabel: 0
+3. Inputs with a sublabel that is neither an error nor a needed requirement: 0
 4. Facts shown twice: 0
 5. Badges on default states: 0
 6. Eyebrows, decorative icons, sparkles, emoji icons: 0

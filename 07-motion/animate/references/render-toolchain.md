@@ -107,11 +107,11 @@ Rules worth knowing even without it (verified from the repo, 13 Dec 2026):
 
 ## 7. Traps
 
-- **Don't animate `width`/`height`/`top`/`left` in a captured DOM scene.** Layout thrash makes frame times uneven, and uneven frame times stutter in the encode.
+- **Don't animate `width`/`height`/`top`/`left` in a captured DOM scene.** Layout work makes each frame slower to capture. It can't cause stutter, since playback timing comes from the frame number, but `transform` renders faster and avoids whole-pixel text jumps.
 - **Don't capture at 1× and upscale.** An upscaled 1080→2160 encode is soft everywhere type is thin.
 - **Don't mix CSS animations into a scene you screenshot.** They run away from `t`, and which frame you get depends on machine speed.
 - **Don't ship a GIF when MP4 will do.** The 4 s 1080² test film was 35 KB as h264 versus 147 KB as a half-size GIF, with 256 colours and no audio.
 - **Don't run a 3600-frame render in the foreground.** Background it, check the contact sheet, then assemble.
-- **If a render prints no `frame 0` line, bisect the harness; don't re-run it blind.** Wrap goto → `__ready` wait → `evaluate(__frame)` → `screenshot` each in `Promise.race` with a ~4 s timeout and log which step stalls. A stalled `evaluate` means `__frame` returned a thenable (§4). Timed-out runs leave headless Chromes behind that make later runs flaky, so run `pkill -9 -f 'user-data-dir=.*playwright'` before retrying.
+- **If a render prints no `frame 0` line, bisect the harness; don't re-run it blind.** Wrap goto → `__ready` wait → `evaluate(__frame)` → `screenshot` each in `Promise.race` with a ~4 s timeout and log which step stalls. A stalled `evaluate` means `__frame` returned a thenable (§4). Timed-out runs can leave a headless Chrome behind. Close the one your run started, by its process ID; a pattern kill also takes down other Playwright sessions.
 - **Never read an animated value back in the same `evaluate` that set it** when the library batches to its own frame loop (Motion). Check the screenshot, or read back in a later call.
 - **Don't recommend a repo from a list without checking it's alive and licensed.** In the December 2026 list that prompted this file, TweenJS (2023) and gifenc (2024) are stale, Lume doesn't even install cleanly, Remotion needs a paid licence past 3 people, and item #1 was an agent-skills repo rather than a library — yet the list called all fourteen "open-source animation repos".

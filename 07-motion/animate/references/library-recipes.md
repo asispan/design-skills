@@ -96,7 +96,7 @@ const a = lottie.loadAnimation({ container, renderer: 'svg', loop: false, autopl
 a.addEventListener('DOMLoaded', () => { window.__frame = t => { a.goToAndStop(t * 1000, false); }; window.__ready = true; });
 ```
 - `goToAndStop(value, isFrame)`: `false` means milliseconds. Probe read-back: t=0.25 s → frame 7.50 of 31. It's exact.
-- Over `file://`, `path:` fetches fail. Inline `animationData` (the template does this). New work: `@lottiefiles/dotlottie-web` 0.84.0.
+- Opened directly over `file://`, `path:` fetches fail, so the template inlines `animationData`. `render-frames.mjs` serves the page from localhost, limited to its own folder (`--root` widens it), so `path:` works there. New work: `@lottiefiles/dotlottie-web` 0.84.0.
 
 ### Motion Canvas 3.17 — narrated vector explainers
 Scaffold without the interactive `npm init @motion-canvas`:

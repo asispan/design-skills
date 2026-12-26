@@ -77,4 +77,5 @@ Domains in parens are consultable via `dbank.py show <domain> <section>`.
 - [ ] No licensed fonts shipped silently
 - [ ] Real copy in comps
 - [ ] `deslop-ui.md` quick pass done: every count at its target or the exception named
+- [ ] Web pages: `page-anatomy-gates.md` hard floor clear, cold review done, exceptions named
 - [ ] Applicable `layout-math.md` rules measured on the rendered page, not eyeballed

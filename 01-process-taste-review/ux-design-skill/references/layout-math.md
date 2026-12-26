@@ -25,10 +25,10 @@ Before: avatar, chevrons, row icons, section labels and row labels each had thei
 .sidebar { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; column-gap: 12px; }
 .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .row > :first-child { justify-self: center; }
-.row > :last-child { justify-self: end; font-variant-numeric: tabular-nums; }
+.row > .trailing { grid-column: 3; justify-self: end; font-variant-numeric: tabular-nums; }
 ```
 
-Size the icon column to the widest leading item. A real tree with nesting still needs indentation; keep one step per level.
+Put `.trailing` on the count or action only, never on the label: rows without one must keep their label left-aligned. Size the icon column to the widest leading item. A real tree with nesting still needs indentation; keep one step per level.
 
 ## 2. Remove false peaks
 
@@ -65,12 +65,13 @@ Before: names of 1, 2 and 3 lines put prices and Add buttons at 3 heights. After
 
 ```css
 /* Web: rows size to the longest name actually present */
-.product { display: grid; grid-row: span 4; grid-template-rows: subgrid; } /* image, name, price, button */
+.products { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); column-gap: 12px; }
+.product { display: grid; grid-row: span 4; grid-template-rows: subgrid; } /* 4 children: image, name, price, button */
 /* Fixed reserve: carousels, native, virtualised lists */
 .name { min-height: 3lh; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 ```
 
-Prefer subgrid: a fixed reserve leaves a hole when every name is short. Reserve in lines, not px, so large text still works. Test with the longest real name.
+Subgrid needs the parent grid; inside a flex row each card still sizes itself. Prefer subgrid: a fixed reserve leaves a hole when every name is short. Reserve in lines, not px, so large text still works. Test with the longest real name.
 
 ## 6. Keep each night together
 
@@ -105,8 +106,10 @@ Before: 1 module of white around the code on a patterned blue pass. After: 4 mod
 Before: the axis was off to one side, so the case swung around and left its spot. After: it turned in place, with the axis through the middle of the base.
 
 ```js
+// Run before the model has a parent: Box3 is in world space, position is in parent space.
+model.removeFromParent();
 const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3());
-model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z)); // model is a direct child of an unscaled pivot
+model.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
 pivot.add(model); // rotate the pivot, never the model
 ```
 

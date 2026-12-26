@@ -41,8 +41,12 @@ export function alignEyes([lx, ly], [rx, ry], size, { eyeY = 0.43, eyeGap = 0.31
 export const qrQuietZone = (codePx, modules) => (codePx / modules) * 4;
 
 // Monotone cubic (Fritsch-Carlson) sampler: never leaves the range of neighbouring points.
+// Needs 2+ finite points, equal-length arrays and strictly increasing x.
 export function monotone(xs, ys) {
   const n = xs.length, d = [], m = [];
+  if (n < 2 || ys.length !== n) throw new Error("monotone: need 2+ points and equal-length arrays");
+  if (![...xs, ...ys].every(Number.isFinite) || xs.some((x, i) => i && x <= xs[i - 1]))
+    throw new Error("monotone: values must be finite and x strictly increasing");
   for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
   m[0] = d[0]; m[n - 1] = d[n - 2];
   for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
@@ -59,7 +63,7 @@ export function monotone(xs, ys) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const near = (a, b, e = 0.05) => { if (Math.abs(a - b) > e) throw new Error(`${a} != ${b}`); };
+  const near = (a, b, e = 0.05) => { if (!(Math.abs(a - b) <= e)) throw new Error(`${a} != ${b}`); };
   near(cornerGap(48, innerRadius(48, 12), 12), 12);
   near(cornerGap(48, 48, 12), 16.97);
   const o = { n: 12, r: 100, stroke: 16, gap: 6 }, seg = ringSegments(o);
@@ -76,5 +80,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let hi = 0; for (let x = 9; x <= 15; x += 0.01) hi = Math.max(hi, g(x));
   near(hi, 28, 1e-6);
   xs.forEach((x, i) => near(g(x), ys[i], 1e-9));
+  for (const bad of [[[1], [2]], [[1, 1], [2, 3]], [[1, 2], [3]]]) {
+    let threw = false; try { monotone(...bad); } catch { threw = true; }
+    if (!threw) throw new Error("monotone accepted bad input");
+  }
   console.log("ok: radius, ring, overnight axis, eyes, QR, monotone");
 }

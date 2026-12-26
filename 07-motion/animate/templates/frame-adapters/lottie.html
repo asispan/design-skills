@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- lottie-web 5.13 — goToAndStop(ms, false); animationData inline so file:// works.
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs lottie.html --out frames --fps 30 --dur 1 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4}#c{width:600px;height:400px}</style><div id=c></div>
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js"></script><script>
+const a = lottie.loadAnimation({ container: c, renderer: 'svg', loop: false, autoplay: false, animationData: {"v": "5.7.0", "fr": 30, "ip": 0, "op": 31, "w": 600, "h": 400, "nm": "probe", "ddd": 0, "assets": [], "layers": [{"ddd": 0, "ind": 1, "ty": 4, "nm": "box", "sr": 1, "ip": 0, "op": 31, "st": 0, "bm": 0, "ks": {"o": {"a": 0, "k": 100}, "r": {"a": 1, "k": [{"t": 0, "s": [0], "o": {"x": [0.23], "y": [1]}, "i": {"x": [0.32], "y": [1]}}, {"t": 30, "s": [90]}]}, "p": {"a": 1, "k": [{"t": 0, "s": [70, 200, 0], "o": {"x": 0.23, "y": 1}, "i": {"x": 0.32, "y": 1}}, {"t": 30, "s": [470, 200, 0]}]}, "a": {"a": 0, "k": [0, 0, 0]}, "s": {"a": 0, "k": [100, 100, 100]}}, "shapes": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [60, 60]}, "p": {"a": 0, "k": [0, 0]}, "r": {"a": 0, "k": 12}}, {"ty": "fl", "c": {"a": 0, "k": [0.886, 0.2, 0.42, 1]}, "o": {"a": 0, "k": 100}, "r": 1, "bm": 0}, {"ty": "tr", "p": {"a": 0, "k": [0, 0]}, "a": {"a": 0, "k": [0, 0]}, "s": {"a": 0, "k": [100, 100]}, "r": {"a": 0, "k": 0}, "o": {"a": 0, "k": 100}}]}]}]} });
+a.addEventListener('DOMLoaded', () => { window.__frame = t => a.goToAndStop(t * 1000, false); window.__frame(0); window.__ready = true; });
+window.__probe = () => a.currentFrame.toFixed(2) + ' tf=' + a.totalFrames;
+</script>

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- anime.js v5 — timeline.seek(ms). Braces in __frame matter: seek() returns a thenable.
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs anime.html --out frames --fps 30 --dur 1.2 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4;font:600 20px system-ui}#s{position:relative;width:600px;height:400px}.b{position:absolute;left:40px;top:170px;width:60px;height:60px;background:#E2336B;border-radius:12px}</style><div id=s><div class=b id=b></div></div>
+<script src="https://cdn.jsdelivr.net/npm/animejs@5.0.1/dist/bundles/anime.umd.min.js"></script><script>
+const { animate, createTimeline, stagger } = anime;
+const tl = createTimeline({ autoplay: false, defaults: { ease: 'outExpo', duration: 1000 } })
+  .add('#b', { x: 400, rotate: 90 })
+  .add('#b', { scale: 1.4, duration: 500 }, '<<+=800');
+window.__frame = t => { tl.seek(t * 1000); }; // braces: seek() returns a thenable
+window.__probe = () => getComputedStyle(b).transform;
+window.__dur = tl.duration; window.__ready = true;
+</script>

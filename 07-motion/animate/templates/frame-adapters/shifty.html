@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- shifty 3 — interpolate(from, to, progress, easing): a pure function, ideal for __frame.
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs shifty.html --out frames --fps 30 --dur 1.2 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4;font:600 20px system-ui}#s{position:relative;width:600px;height:400px}.b{position:absolute;left:40px;top:170px;width:60px;height:60px;background:#E2336B;border-radius:12px}</style><div id=s><div class=b id=b></div></div>
+<script src="https://cdn.jsdelivr.net/npm/shifty@3.0.9/dist/shifty.js"></script><script>
+const from = { x: 0, r: 0 }, to = { x: 400, r: 90 };
+window.__frame = t => { const p = Math.min(1, t / 1);
+  const s = shifty.interpolate(from, to, p, 'easeOutQuint');
+  b.style.transform = `translateX(${s.x}px) rotate(${s.r}deg)`; };
+window.__probe = () => b.style.transform;
+window.__ready = true;
+</script>

@@ -18,6 +18,8 @@ from vibes.
 - You're about to author a `DESIGN.md` and want grounding first
 - The user wants to know how a specific site is put together
 
+For live, screenshot-backed references and user moodboards (`dt_...` IDs), also use the `designtaste` MCP (`search_sites`, `find_similar_sites`, `get_site`, `get_saved_list`); see the `learn-taste` skill for how saved lists count as user taste.
+
 Pair with the **`design-md`** skill, which covers the spec/schema/linting.
 This skill is *research*; that skill is *authoring*.
 
@@ -101,6 +103,10 @@ query rather than ones that mention it in passing.
 - Fudge bank: https://github.com/scroobius-pip/fudge-design-md (MIT for the
   repo structure; referenced materials remain their owners')
 - Spec: https://github.com/google-labs-code/design.md (Apache-2.0)
+
+## Inspiration bookmarks
+
+`references/inspiration-sites.md` holds curated live inspiration/asset sites. Browse them for moodboards; append new lists there with source.
 
 ## Other collections & first-party files
 

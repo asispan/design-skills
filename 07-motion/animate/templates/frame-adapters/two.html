@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- two.js 0.8 — autostart:false, set properties, then two.update() per frame.
+     Contract: window.__frame(t seconds) sets the whole scene and returns nothing; window.__ready after first draw.
+     Render: node ../../scripts/render-frames.mjs two.html --out frames --fps 30 --dur 1.2 --w 600 --h 400 --><meta charset=utf-8><style>html,body{margin:0;background:#FAF8F4}</style>
+<body><script src="https://cdn.jsdelivr.net/npm/two.js@0.8.26/build/two.min.js"></script><script>
+const two = new Two({ type: Two.Types.svg, width: 600, height: 400, autostart: false }).appendTo(document.body);
+const r = two.makeRoundedRectangle(70, 200, 60, 60, 12); r.fill = '#0E8C8C'; r.noStroke();
+const ease = p => 1 - Math.pow(1 - p, 4);
+window.__frame = t => { const p = ease(Math.min(1, t)); r.translation.x = 70 + 400 * p; r.rotation = p * Math.PI / 2; two.update(); };
+window.__probe = () => r.translation.x.toFixed(2);
+window.__frame(0); window.__ready = true;
+</script>

@@ -78,6 +78,8 @@ Walk down; stop at the first that fits.
 
 CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
 
+**If the deliverable is a file rather than an interface** — an MP4, a GIF, a Lottie, or a canvas scene someone watches instead of touches — this table doesn't apply and neither do the 300 ms budgets. Read [references/render-toolchain.md](references/render-toolchain.md): route by output, then one pure `window.__frame(t)` with `scripts/render-frames.mjs` and ffmpeg (measured at 71 ms/frame, 1080²), plus the licence traps — Remotion is *not* free for a company of four. For the library you picked, open [references/library-recipes.md](references/library-recipes.md) (exact seek call, live-UI shape, and measured traps for all 14 repos: anime.js, Motion, Motion Canvas, Manim, shifty, ola, two.js, Konva, lottie, gifenc, Lume, TweenJS, Blender, Remotion skills) and start from a working page in `templates/frame-adapters/`.
+
 If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and read `../pick-ui-library/SKILL.md` to pick one. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
 
 ### 4. Pick the properties
@@ -172,7 +174,7 @@ Reduced motion means **fewer and gentler** animations, not zero — keep transit
 
 ## Recipes
 
-For ready-to-build implementations of the common cases — button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss — see [RECIPES.md](RECIPES.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
+For a **rendered** piece — a video, GIF or canvas scene — skip RECIPES and go to [references/render-toolchain.md](references/render-toolchain.md); the recipes below are all live-UI state changes. For ready-to-build implementations of the common UI cases — button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss — see [RECIPES.md](RECIPES.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
 
 ## Never Ship
 

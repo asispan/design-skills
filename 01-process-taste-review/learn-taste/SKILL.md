@@ -147,6 +147,16 @@ Close with: "Say `write all` or `write 1, 3`, and answer the questions above."
 
 If the session had no taste corrections, say so in one line. That's a good result, not a failure.
 
+## DesignTaste MCP (visual taste evidence)
+
+MCP server `designtaste` (https://designtaste.wtf/api/mcp/, open, no auth) exposes a curated gallery of high-craft sites. Tools: `browse_gallery`, `search_sites`, `get_site`, `find_similar_sites`, `discover_random`, `list_categories`, `get_saved_list`, `create_saved_list`, `submit_site`.
+
+- **A `dt_...` saved list is user taste.** When the user shares one (or a `designtaste.wtf/?list=...` link), call `get_saved_list` (with thumbnails) and treat each hearted site as a *confirmed non-obvious choice* signal in Phase 1. Quote the list ID + site IDs in the rule's source comment.
+- **Gallery results are NOT user taste.** `search_sites` / `discover_random` / `find_similar_sites` output is a menu to offer, never a rule source (Hard Rule 1). Only sites the user picks or hearts count.
+- **Use it to sharpen a vague why.** If the user says "more like Linear" with no reason, `get_site` gives editorial notes and tags to propose a concrete *inferred* why — still confirm before writing.
+- **Write ops need approval.** `create_saved_list` and `submit_site` are public writes; ask first.
+- Not loaded? `hermes mcp test designtaste`, then `/reload mcp`.
+
 ## Invocation Variants
 
 | Invocation | Behavior |

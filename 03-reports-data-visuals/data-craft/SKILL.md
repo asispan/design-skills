@@ -284,6 +284,9 @@ You can drop or merge sections, but never skip the methodology footer.
 - Animation: subtle, 800-1000ms duration, with `animationDelay: (idx) => idx * 60` for staggered bars
 - Axis labels in the theme's mono font, low opacity, all-caps for axis titles
 - Always add the `est.` label inline when a data point is estimated
+- Smoothed lines must not invent peaks: pair `smooth: true` with `smoothMonotone: 'x'`, and take peak labels from the data, not the curve
+- Overnight ranges (sleep, night shifts) go on an axis cut where nothing happens (noon to noon), so each night is one bar
+- Reasoning and segmented-ring math: `references/layout-math.md` in the `ux-design-skill` skill
 
 ### Common chart types and when to use them
 

@@ -76,3 +76,4 @@ Domains in parens are consultable via `dbank.py show <domain> <section>`.
 - [ ] Export emits tokens (not the empty-file false pass)
 - [ ] No licensed fonts shipped silently
 - [ ] Real copy in comps
+- [ ] Applicable `layout-math.md` rules measured on the rendered page, not eyeballed

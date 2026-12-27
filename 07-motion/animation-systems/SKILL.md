@@ -171,6 +171,9 @@ A video, GIF or canvas scene is a different discipline with different rules (fra
 - Use timelines (or keyframes) with labeled beats.
 - Lock camera/scene movement first, then layer text.
 
+### For a static design file (pen.dev, Figma)
+A canvas cannot play CSS or JS, so the deliverable is the spec: motion tokens, a per-section choreography table with beats and millisecond starts, the reduced-motion policy, performance budgets, and the smallest CSS/JS handoff snippet. Only shader `@time` animates on a pen.dev canvas; put the tokens and beats on a board page next to the screens (procedure in `pen-dev-canvas-design`).
+
 ---
 
 ## What to ask the user

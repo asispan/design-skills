@@ -22,6 +22,22 @@ Any request to design, redesign, or art-direct a UI: landing pages, product
 interfaces, dashboards, portfolios, decks-as-sites, brand surfaces. Also for
 critique requests ("does this look good?").
 
+## Always: keep a decision log
+
+Every time this skill is used, whatever the size of the task: while
+implementing, keep a running list of the taste and design decisions you run
+into that weren't in the user's prompt. Output them at the end, along with the
+other options you considered for each one.
+
+- Log each decision when you make it. A list rebuilt at the end invents
+  alternatives you never weighed.
+- Put the list in the final reply itself, not only in a file. It is a requested
+  deliverable, so a general reply-length limit doesn't drop it.
+- If one option was the only one you considered, say so.
+- If the prompt settled everything, say there were no unprompted decisions.
+
+For each entry give the decision, why, and the other options considered.
+
 ## The five phases
 
 ### 1 — Strategy (the Koto move: words before pixels)
@@ -113,7 +129,7 @@ that didn't build the page.
 Check the two-warning cleanup loop (contrast fix → orphan fix, see
 `design-md` skill). For live pages, load `web-ux-auditing` skill. State in
 the summary which craft rules you bent and why — studios break rules
-deliberately, not accidentally.
+deliberately, not accidentally. End the reply with the decision log.
 
 ## Pitfalls
 

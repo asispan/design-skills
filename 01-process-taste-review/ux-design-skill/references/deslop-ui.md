@@ -42,7 +42,7 @@ Read before building a screen, and again when critiquing one. On an existing scr
 - Use the project's page container. Fill its width before wrapping or truncating, with no extra max-width on text. Short forms and standalone cards may be capped.
 - Padding goes on the parent, not on each child.
 - One alignment per section. Align exactly, and give sibling controls the same size.
-- Hide or style default scrollbars on inner lists and containers.
+- Style default scrollbars on inner lists and containers. Hide one only when another visible control scrolls the same content.
 - No layout shift: reserve room for loading, hover and selected states. Never change font weight on selection.
 
 ## Behaviour

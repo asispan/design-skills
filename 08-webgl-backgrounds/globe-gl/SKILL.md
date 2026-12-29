@@ -24,7 +24,8 @@ description: Use when implementing globe.gl (Globe.GL) for 3D globe data visuali
 
 ## Quick start (script tag)
 ```html
-<script src="//cdn.jsdelivr.net/npm/globe.gl"></script>
+<!-- Pinned with an integrity hash. To upgrade, change the version and recompute the hash. -->
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" integrity="sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT" crossorigin="anonymous"></script>
 <script>
   const myGlobe = new Globe(document.getElementById('globe'))
     .globeImageUrl(myImageUrl)
@@ -45,6 +46,7 @@ description: Use when implementing globe.gl (Globe.GL) for 3D globe data visuali
 - Size the container with CSS; the globe fills its parent element.
 - Reduce point count or size for performance on mobile.
 - Use a darker globe texture for neon-style data overlays.
+- Don't load an older three.js global (e.g. r134 for Vanta) before the script-tag build. It reuses `window.THREE` and fails with `Timer is not a constructor`, leaving `Globe` undefined. Bundle with ESM instead.
 
 ## Questions to ask when specs are missing
 - Which layers do you need (points, arcs, polygons, labels)?

@@ -47,7 +47,7 @@ Never ship with one of these open:
 - Motion with no `prefers-reduced-motion` fallback.
 - Content hidden until JavaScript runs. Scope it: `.js .reveal { opacity: 0 }`.
 - `transition: all`, or animating `width`, `height`, `top` or `left`.
-- Sideways scroll at any width from 320 to 1920. Use `overflow-x: clip` on `html` and `body`, not `hidden`, which breaks sticky. Fix the overflowing element too.
+- Sideways scroll at any width from 320 to 1920. Fix the element that is too wide. Don't put `overflow-x: hidden` or `clip` on `html` or `body`: it cuts off content people can't reach. Clip decorative bleed on its own section with `overflow-x: clip`.
 - A bare `1fr` track holding images. Use `minmax(0, 1fr)`.
 - A hero sized in `vh`. Use `svh` or `dvh`.
 - A button label or main nav link that wraps.

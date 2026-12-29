@@ -406,6 +406,7 @@ buildTable(); updateTable();
 .prod-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .prod-expand { font-size: 10px; color: var(--muted); transition: transform .2s; }
 .prod-name[aria-expanded="true"] .prod-expand { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .prod-expand { transition: none; } }
 .detail-row td { padding: 0; background: var(--surface2); }
 .detail-inner { padding: 16px; font-size: 13px; color: var(--muted); }
 .filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; color: var(--muted); }

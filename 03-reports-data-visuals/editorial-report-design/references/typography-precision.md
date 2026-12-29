@@ -209,6 +209,8 @@ Only animate `transform`, `opacity`, `clip-path`, `background-color` — never `
   html { scroll-behavior: auto; }
   /* List the selectors that move. Avoid a blanket `*` override: it also kills useful colour and opacity feedback. */
   .animated { animation: none; transform: none; opacity: 1; }
+  /* Movement that shows state (a rotated arrow) keeps its transform and just stops animating. */
+  .moves { transition-property: color, background-color, border-color, opacity; }
 }
 ```
 

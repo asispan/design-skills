@@ -169,7 +169,7 @@ left-to-right paper gradient over it for text legibility:
 - Screenshot `clip` rectangles are in page coordinates. After `scrollTo`, a clip at y=0 shows the
   top of the document, not the fixed nav. Take a full-viewport shot and crop it instead.
 - `1fr` grid tracks overflow on long unbreakable words. Use `repeat(n, minmax(0,1fr))` +
-  `overflow-wrap:anywhere`, set `html{overflow-x:clip}`, and assert `scrollWidth === innerWidth` at
+  `overflow-wrap:anywhere`, fix any element that is still too wide, and assert `scrollWidth === innerWidth` at
   390 px in a real browser (ego-lite + `Emulation.setDeviceMetricsOverride`).
 - Chrome rendering traps with SVG-filtered elements: a child with an SVG `filter` inside a parent
   with `backdrop-filter` can blur out or vanish, so put the parent's backdrop on a `::before`

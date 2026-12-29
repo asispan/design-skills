@@ -323,7 +323,7 @@ table.data.solid th { background: var(--accent); color: #fff; border-bottom: non
 
 ### Sortable table (JS)
 
-Data lives in JS arrays; the table is re-rendered on every sort/filter. Click a header to sort; click a row name to expand a detail row. Interactive only — in print, render the default order and skip the JS.
+Data lives in JS arrays; each row is built once, then moved or hidden on sort/filter, so keyboard focus and open detail rows survive. Header and row-name buttons sort and expand, by mouse or keyboard. Interactive only — in print, render the default order and skip the JS.
 
 ```html
 <div class="filter-row">Minimum rating:
@@ -342,61 +342,72 @@ const DIMS = ['Price', 'Quality', 'Support'];
 let sortCol = null, sortDir = 1, minStar = 0;
 
 const stars = n => Array.from({length: 5}, (_, i) =>
-  `<span style="color:${i < n ? 'var(--warn)' : 'var(--border)'}">★</span>`).join('');
+  `<span aria-hidden="true" style="color:${i < n ? 'var(--warn)' : 'var(--border)'}">★</span>`).join('') + `<span class="sr-only">${n} out of 5</span>`;
 
-function doSort(col) { if (sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = -1; } renderTable(); }
+function doSort(col) { if (sortCol === col) sortDir *= -1; else { sortCol = col; sortDir = -1; } updateTable(); }
 function setMin(n, btn) {
   minStar = n;
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); renderTable();
+  btn.classList.add('active'); updateTable();
 }
-function renderTable() {
-  const head = document.getElementById('mHead');
-  head.innerHTML = '<th>Product</th>';
-  DIMS.forEach(d => {
-    const s = sortCol === d;
-    head.innerHTML += `<th class="${s ? 'sorted' : ''}" onclick="doSort('${d}')">${d}<span class="arr">${s ? (sortDir > 0 ? '▲' : '▼') : ''}</span></th>`;
-  });
-  const body = document.getElementById('mBody'); body.innerHTML = '';
-  let sorted = [...PRODUCTS];
-  if (sortCol) sorted.sort((a, b) => (a.scores[sortCol] - b.scores[sortCol]) * sortDir);
-  sorted.forEach((p, i) => {
-    if (!DIMS.every(d => p.scores[d] >= minStar)) return;
+const rows = [];
+function buildTable() {
+  document.getElementById('mHead').innerHTML = '<th scope="col">Product</th>' + DIMS.map(d =>
+    `<th scope="col" data-dim="${d}"><button type="button" onclick="doSort('${d}')">${d}<span class="arr" aria-hidden="true"></span></button></th>`).join('');
+  PRODUCTS.forEach((p, i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td><div class="prod-name" onclick="toggleDet('det-${i}',this)">
-      <span class="prod-dot" style="background:${p.color}"></span>${p.name}<span class="prod-expand">▸</span></div></td>
+    tr.innerHTML = `<td><button type="button" class="prod-name" aria-expanded="false" aria-controls="det-${i}" onclick="toggleDet(${i},this)">
+      <span class="prod-dot" style="background:${p.color}"></span>${p.name}<span class="prod-expand" aria-hidden="true">▸</span></button></td>
       ${DIMS.map(d => `<td>${stars(p.scores[d])}</td>`).join('')}`;
-    body.appendChild(tr);
     const dr = document.createElement('tr'); dr.className = 'detail-row'; dr.id = 'det-' + i;
     dr.innerHTML = `<td colspan="${DIMS.length + 1}"><div class="detail-inner">
       <h4>${p.name}</h4><p>${p.detail.summary}</p>
       <p><strong>✓ Strengths:</strong> ${p.detail.pros}</p>
       <p><strong>✗ Weaknesses:</strong> ${p.detail.cons}</p></div></td>`;
-    body.appendChild(dr);
+    rows.push({ p, tr, dr, open: false });
   });
 }
-function toggleDet(id, el) {
-  const row = document.getElementById(id); row.classList.toggle('open');
-  el.querySelector('.prod-expand').style.transform = row.classList.contains('open') ? 'rotate(90deg)' : '';
+function updateTable() {
+  document.querySelectorAll('#mHead [data-dim]').forEach(th => {
+    const s = th.dataset.dim === sortCol;
+    th.classList.toggle('sorted', s);
+    if (s) th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
+    th.querySelector('.arr').textContent = s ? (sortDir > 0 ? '▲' : '▼') : '';
+  });
+  const sorted = [...rows];
+  if (sortCol) sorted.sort((a, b) => (a.p.scores[sortCol] - b.p.scores[sortCol]) * sortDir);
+  const body = document.getElementById('mBody');
+  sorted.forEach(r => {
+    r.tr.hidden = !DIMS.every(d => r.p.scores[d] >= minStar);
+    r.dr.hidden = r.tr.hidden || !r.open;
+    body.append(r.tr, r.dr); // moves the existing rows
+  });
 }
-renderTable();
+function toggleDet(i, btn) {
+  const r = rows[i]; r.open = !r.open; r.dr.hidden = !r.open;
+  btn.setAttribute('aria-expanded', r.open);
+}
+buildTable(); updateTable();
 ```
 ```css
 .matrix { width: 100%; border-collapse: collapse; font-size: 13px; }
 .matrix th {
   padding: 10px 12px; text-align: left; font-size: 11px; font-family: var(--mono); letter-spacing: .04em;
   color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--border);
-  cursor: pointer; user-select: none; white-space: nowrap; transition: color .15s;
+  white-space: nowrap; transition: color .15s;
 }
+.matrix button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.matrix button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .matrix th:hover, .matrix th.sorted { color: var(--accent); }
 .matrix td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 .matrix tr:last-child td { border-bottom: none; }
-.prod-name { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.matrix .prod-name { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .prod-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .prod-expand { font-size: 10px; color: var(--muted); transition: transform .2s; }
+.prod-name[aria-expanded="true"] .prod-expand { transform: rotate(90deg); }
 .detail-row td { padding: 0; background: var(--surface2); }
-.detail-inner { max-height: 0; overflow: hidden; transition: max-height .3s, padding .3s; padding: 0 16px; font-size: 13px; color: var(--muted); }
-.detail-row.open .detail-inner { max-height: 500px; padding: 16px; }
+.detail-inner { padding: 16px; font-size: 13px; color: var(--muted); }
 .filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; color: var(--muted); }
 .filter-btn { padding: 4px 12px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-family: var(--sans); }
 .filter-btn.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }

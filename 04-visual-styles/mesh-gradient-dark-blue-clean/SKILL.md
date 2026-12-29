@@ -50,7 +50,7 @@ This is not an airy blue page. This is not generic glassmorphism. The mesh is th
 
 ```css
 .mesh-page {
-  min-height: 100vh;
+  min-height: 100dvh;
   color: var(--mesh-text);
   background:
     radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.18), transparent 34rem),

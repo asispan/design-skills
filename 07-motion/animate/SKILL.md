@@ -33,6 +33,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
 5. **Cheapest tool that works.** Don't install a motion library for a fade.
+6. **Check the browser API.** For dialog or popover exits, view transitions, scroll-driven effects or animating to `auto`, search the `modern-web-guidance` skill (GoogleChrome/modern-web-guidance) if it is installed. It supplies the API and fallback; this skill still decides whether, how and how fast things move.
 
 ## The Build Sequence
 

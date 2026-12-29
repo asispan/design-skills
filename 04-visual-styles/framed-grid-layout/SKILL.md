@@ -40,7 +40,7 @@ Use the parent grid to enforce vertical and horizontal alignment.
 
 ```css
 .framed-grid {
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: var(--fg-gap);
   background:
     repeating-linear-gradient(

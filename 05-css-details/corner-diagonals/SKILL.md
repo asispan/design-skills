@@ -140,9 +140,11 @@ For bordered surfaces, use an outer wrapper and inner surface with the same poly
   filter: brightness(1.08);
 }
 
-.cut-button:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--corner-accent), white 45%);
-  outline-offset: 3px;
+/* clip-path crops anything drawn outside the box, so the ring sits inside it */
+.cut-button:focus-visible,
+.cut-button-secondary:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
 }
 ```
 

@@ -206,12 +206,9 @@ Only animate `transform`, `opacity`, `clip-path`, `background-color` — never `
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto; }
+  /* List the selectors that move. Avoid a blanket `*` override: it also kills useful colour and opacity feedback. */
+  .animated { animation: none; transform: none; opacity: 1; }
 }
 ```
 
